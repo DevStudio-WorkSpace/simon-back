@@ -17,6 +17,10 @@ externas.
 | `simon-back`    | NestJS 11 + TypeScript  | API HTTP del sistema SIMON.                       |
 | Base de datos   | Supabase (preparada)    | Persistencia. El modelo se define en una etapa posterior. |
 
+La **Supabase CLI v3** esta instalada como dependencia de desarrollo. El
+proyecto usa `supabase/config.jsonc` (formato de la v3) y las migraciones
+viven en `supabase/migrations/`.
+
 El frontend del modulo SIMON se incorporara mas adelante como un proyecto
 independiente. No forma parte de este repositorio.
 

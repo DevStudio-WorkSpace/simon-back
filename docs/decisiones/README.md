@@ -46,6 +46,7 @@ Tareas o etapas donde esta decision aplica.
 | #   | Decision                                              | Estado    |
 | --- | ----------------------------------------------------- | --------- |
 | 001 | [NestJS 11 + TypeScript estricto + ESLint + Jest](0001-stack-tecnologica-backend.md) | aceptada |
+| 002 | [Supabase CLI como dependencia de desarrollo](0002-supabase-cli-como-dependencia.md) | aceptada |
 
 ## Nota
 

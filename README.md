@@ -91,10 +91,11 @@ Variables disponibles en esta etapa:
 | `NODE_ENV`   | No        | `development` | `development`, `test` o `production`. |
 | `API_PREFIX` | No        | `api`         | Prefijo global de las rutas HTTP.     |
 
-Las variables de Supabase y de las integraciones externas (RP-TECH, SINOT,
-notas-sheet) **estan comentadas en `.env.example` a proposito**: no se
-definen hasta que sus contratos esten establecidos. En ese momento se
-documentaran en `docs/contratos/` y se descomentaran aqui.
+Variables de Supabase (`SUPABASE_URL`, `SUPABASE_ANON_KEY`) y de las
+integraciones externas (RP-TECH, SINOT, notas-sheet) estan **comentadas en
+`.env.example` a proposito**: no se rellenan hasta que sus contratos esten
+establecidos. El backend **arranca y responde sin ellas**, porque el cliente
+de Supabase se crea de forma perezosa.
 
 > Nunca se escriben credenciales reales en `.env.example` ni en la
 > documentacion.
@@ -185,7 +186,7 @@ simon-back/
 │       ├── README.md
 │       └── 0001-stack-tecnologica-backend.md
 ├── supabase/
-│   ├── config.toml            Configuracion de la Supabase CLI
+│   ├── config.jsonc           Configuracion de la Supabase CLI
 │   ├── migrations/            Migraciones (se crearan en la etapa de modelo)
 │   └── seed.sql               Datos iniciales (vacio en esta etapa)
 ├── src/
@@ -304,26 +305,47 @@ en un repositorio recien creado.
 
 ## Supabase
 
-La carpeta `supabase/` esta preparada para la **Supabase CLI**, pero **el
-modelo de datos todavia no existe**. No hay tablas, columnas, relaciones ni
-politicas RLS definidas.
+La carpeta `supabase/` esta preparada para la **Supabase CLI** (v3.4.0),
+pero **el modelo de datos todavia no existe**. No hay tablas, columnas,
+relaciones ni politicas RLS definidas.
 
 Estado actual:
 
-| Elemento                 | Estado                     |
-| ------------------------ | -------------------------- |
-| `supabase/config.toml`   | Preparado                  |
-| `supabase/migrations/`   | Vacio (solo guia de estilo)|
-| `supabase/seed.sql`      | Vacio                      |
-| Cliente en `src/database/`| Preparado (acceso perezoso)|
-| Tablas / RLS / `empresa_id` | Pendiente (Etapa 2)     |
+| Elemento                    | Estado                      |
+| --------------------------- | --------------------------- |
+| `supabase/config.jsonc`     | Generado por la CLI         |
+| `supabase/migrations/`      | Vacio (solo guia de estilo) |
+| `supabase/seed.sql`         | Vacio                       |
+| Cliente en `src/database/`  | Preparado (acceso perezoso) |
+| Tablas / RLS / `empresa_id` | Pendiente (Etapa 2)         |
 
 El cliente de Supabase es **perezoso**: la aplicacion arranca y responde sin
 credenciales, y solo falla si se intenta usar el cliente sin haberlas
 configurado.
 
-La CLI se instalara como dependencia de desarrollo en la etapa de modelo de
-datos, cuando exista la necesidad de ejecutar migraciones localmente.
+### Comandos
+
+```bash
+npm run supabase -- --version      # version de la CLI
+npm run supabase -- start          # levanta el stack local (requiere Docker)
+npm run supabase -- stop
+npm run supabase -- migration new <nombre>
+npm run supabase -- db diff -f <nombre>
+npm run supabase -- db reset
+```
+
+> **Requisito:** el stack local (`supabase start`) necesita el daemon de
+> Docker en ejecucion. Docker esta instalado en este entorno, pero el daemon
+> no estaba activo al momento de verificar, por lo que el stack local **no se
+> pudo levantar**. No es bloqueante para esta etapa: no hay migraciones que
+> aplicar todavia.
+
+### Nota sobre el formato de configuracion
+
+La Supabase CLI v3 usa `supabase/config.jsonc` (JSON con comentarios). Las
+versiones 1 y 2 usaban `config.toml`. El archivo del repositorio fue
+**generado por la propia CLI** con `supabase init`, de modo que es
+consistente con la version instalada.
 
 ---
 

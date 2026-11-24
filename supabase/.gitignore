@@ -1,0 +1,5 @@
+# Archivos generados por la Supabase CLI
+.branches
+.temp
+.env
+config.toml.local

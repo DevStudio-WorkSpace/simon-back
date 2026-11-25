@@ -12,17 +12,20 @@ Este directorio contiene la documentacion tecnica del backend `simon-back`.
 
 ## Contratos
 
-Los contratos de integracion se documentaran aqui cuando esten definidos:
+Los contratos de integracion con las tres fuentes externas estan definidos:
 
 | Servicio     | Archivo                       | Estado              |
 | ------------ | ----------------------------- | ------------------- |
-| RP-TECH      | `contratos/rp-tech.md`        | Pendiente de definir |
-| SINOT        | `contratos/sinot.md`          | Pendiente de definir |
-| Notas (Sheet)| `contratos/notas-sheet.md`    | Pendiente de definir |
+| RP-TECH      | `contratos/rp-tech.md`        | Modelo definido; acceso y literales pendientes de acuerdo |
+| SINOT        | `contratos/sinot.md`          | Modelo definido; formato de las marcaciones pendiente de acuerdo |
+| Notas (Sheet)| `contratos/notas-sheet.md`    | Modelo definido; encabezados del Sheet pendientes de confirmar |
 
-> No se documentan contratos de forma anticipada: cada uno se redacta en la
-> etapa en la que la integracion se implementa, tomando como fuente el
-> acuerdo alcanzado con la contraparte.
+> Cada contrato separa lo que **ya esta decidido** (que necesita SIMON de la
+> fuente y con que forma se guarda en la copia local) de lo que **se acuerda
+> con la contraparte** (mecanismo de acceso, credencial, literales exactos,
+> frecuencia). No se documentan contratos de forma anticipada: cada uno se
+> redacta en la etapa en que la integracion se implementa, tomando como
+> fuente el acuerdo alcanzado con la contraparte.
 
 ## Decisiones
 

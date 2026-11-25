@@ -47,6 +47,12 @@ Tareas o etapas donde esta decision aplica.
 | --- | ----------------------------------------------------- | --------- |
 | 001 | [NestJS 11 + TypeScript estricto + ESLint + Jest](0001-stack-tecnologica-backend.md) | aceptada |
 | 002 | [Supabase CLI como dependencia de desarrollo](0002-supabase-cli-como-dependencia.md) | aceptada |
+| 003 | [Modelo multiempresa y RLS por `empresa_id`](0003-modelo-multiempresa-y-rls.md) | aceptada |
+| 004 | [Enums como CHECK constraints en vez de tipos ENUM](0004-enums-como-check-constraints.md) | aceptada |
+| 005 | [Correcciones al modelo inicial](0005-correcciones-al-modelo-inicial.md) | aceptada |
+| 003 | [Modelo multiempresa y RLS por `empresa_id`](0003-modelo-multiempresa-y-rls.md) | aceptada |
+| 004 | [Enums como CHECK constraints](0004-enums-como-check-constraints.md) | aceptada |
+| 005 | [Correcciones al modelo inicial](0005-correcciones-al-modelo-inicial.md) | aceptada |
 
 ## Nota
 

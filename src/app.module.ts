@@ -6,6 +6,10 @@ import { configurations } from './config/configuration';
 import { validateEnv } from './config/env.validation';
 import { DatabaseModule } from './database/database.module';
 import { HealthModule } from './health/health.module';
+import { PuntosModule } from './modules/puntos/puntos.module';
+import { ActividadesModule } from './modules/actividades/actividades.module';
+import { OrdenesModule } from './modules/ordenes/ordenes.module';
+import { VistasModule } from './modules/vistas/vistas.module';
 
 @Module({
   imports: [
@@ -18,6 +22,10 @@ import { HealthModule } from './health/health.module';
     }),
     DatabaseModule,
     HealthModule,
+    PuntosModule,
+    ActividadesModule,
+    OrdenesModule,
+    VistasModule,
   ],
   controllers: [AppController],
   providers: [AppService],

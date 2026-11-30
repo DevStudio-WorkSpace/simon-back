@@ -1,0 +1,148 @@
+{
+  "empresaId": "11111111-1111-4111-8111-111111111111",
+  "pantalla": {
+    "id": "20000000-0000-4000-8000-000000000001",
+    "codigo": "TV-SALA-01",
+    "nombre": "Televisor Sala Soporte Técnico",
+    "ubicacion": "Sala principal de Soporte Técnico",
+    "activa": true
+  },
+  "vistas": [
+    {
+      "id": "22000000-0000-4000-8000-000000000001",
+      "tipo": "servicios",
+      "orden": 1,
+      "segundos": 10,
+      "activa": true
+    },
+    {
+      "id": "22000000-0000-4000-8000-000000000002",
+      "tipo": "puntualidad",
+      "orden": 2,
+      "segundos": 10,
+      "activa": true
+    },
+    {
+      "id": "22000000-0000-4000-8000-000000000003",
+      "tipo": "ranking",
+      "orden": 3,
+      "segundos": 10,
+      "activa": true
+    },
+    {
+      "id": "22000000-0000-4000-8000-000000000004",
+      "tipo": "meta",
+      "orden": 4,
+      "segundos": 10,
+      "activa": true
+    },
+    {
+      "id": "22000000-0000-4000-8000-000000000005",
+      "tipo": "anuncio",
+      "orden": 5,
+      "segundos": 10,
+      "activa": true
+    },
+    {
+      "id": "22000000-0000-4000-8000-000000000006",
+      "tipo": "actividades",
+      "orden": 6,
+      "segundos": 10,
+      "activa": true
+    }
+  ],
+  "estadoInicial": {
+    "id": "23000000-0000-4000-8000-000000000001",
+    "vista_actual": "servicios",
+    "en_pausa": false,
+    "pausa_hasta": null
+  },
+  "dispositivos": [
+    {
+      "id": "21000000-0000-4000-8000-000000000001",
+      "codigo_hash": "0795a801ca709d5e5639a738ce99a342dddb8fcdf7a49f65ae569d3b52a054c2",
+      "activo": true
+    },
+    {
+      "id": "21000000-0000-4000-8000-000000000002",
+      "codigo_hash": "bbd46dd763d6da1a100ed9b954b60d280ca73be9cbc3d2db1d00c2c84bfa97fd",
+      "activo": true
+    }
+  ],
+  "configuracion": [
+    {
+      "id": "24000000-0000-4000-8000-000000000001",
+      "clave": "hora_entrada",
+      "valor": "09:00"
+    },
+    {
+      "id": "24000000-0000-4000-8000-000000000002",
+      "clave": "tolerancia",
+      "valor": "5"
+    },
+    {
+      "id": "24000000-0000-4000-8000-000000000003",
+      "clave": "segundos_por_defecto",
+      "valor": "10"
+    },
+    {
+      "id": "24000000-0000-4000-8000-000000000004",
+      "clave": "minutos_pausa",
+      "valor": "10"
+    },
+    {
+      "id": "24000000-0000-4000-8000-000000000005",
+      "clave": "nota_minima_capacitacion",
+      "valor": "16"
+    }
+  ],
+  "reglasPuntos": [
+    {
+      "id": "40000000-0000-4000-8000-000000000001",
+      "componente": "puntualidad",
+      "evento": "dia_puntual",
+      "puntos": 10,
+      "provisional": true,
+      "vigente_desde": "2026-01-01",
+      "vigente_hasta": null
+    },
+    {
+      "id": "40000000-0000-4000-8000-000000000002",
+      "componente": "asistencia",
+      "evento": "dia_sin_falta",
+      "puntos": 5,
+      "provisional": true,
+      "vigente_desde": "2026-01-01",
+      "vigente_hasta": null
+    },
+    {
+      "id": "40000000-0000-4000-8000-000000000003",
+      "componente": "capacitacion",
+      "evento": "examen_aprobado_16",
+      "puntos": 50,
+      "provisional": true,
+      "vigente_desde": "2026-01-01",
+      "vigente_hasta": null
+    },
+    {
+      "id": "40000000-0000-4000-8000-000000000004",
+      "componente": "servicios",
+      "evento": "servicio_cerrado_sin_reapertura",
+      "puntos": 20,
+      "provisional": true,
+      "vigente_desde": "2026-01-01",
+      "vigente_hasta": null
+    }
+  ],
+  "metaActual": {
+    "id": "25000000-0000-4000-8000-000000000001",
+    "porcentaje": 68
+  },
+  "anuncio": {
+    "id": "26000000-0000-4000-8000-000000000001",
+    "titulo": "Evaluación práctica de calibración UV",
+    "descripcion": "Revisión de cabezales, conexión del sistema de tinta y perfilación en sala principal.",
+    "hora_evento": "10:00",
+    "responsables": "Mateo Quispe, Valeria Rojas, Sebastián Flores"
+  }
+}

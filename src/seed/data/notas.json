@@ -1,0 +1,74 @@
+[
+  {
+    "id": "70000000-0000-4000-8000-000000000001",
+    "persona_id": "30000000-0000-4000-8000-000000000001",
+    "actividad": "Diagnóstico eléctrico Nivel 1",
+    "mes_offset": 0,
+    "dia_mes": 4,
+    "nota": "19"
+  },
+  {
+    "id": "70000000-0000-4000-8000-000000000002",
+    "persona_id": "30000000-0000-4000-8000-000000000001",
+    "actividad": "Calibración de color y perfiles ICC",
+    "mes_offset": 0,
+    "dia_mes": 11,
+    "nota": "18"
+  },
+  {
+    "id": "70000000-0000-4000-8000-000000000003",
+    "persona_id": "30000000-0000-4000-8000-000000000002",
+    "actividad": "Diagnóstico eléctrico Nivel 1",
+    "mes_offset": 0,
+    "dia_mes": 4,
+    "nota": "18"
+  },
+  {
+    "id": "70000000-0000-4000-8000-000000000004",
+    "persona_id": "30000000-0000-4000-8000-000000000002",
+    "actividad": "Calibración de color y perfiles ICC",
+    "mes_offset": 0,
+    "dia_mes": 11,
+    "nota": "17"
+  },
+  {
+    "id": "70000000-0000-4000-8000-000000000005",
+    "persona_id": "30000000-0000-4000-8000-000000000002",
+    "actividad": "Mantenimiento preventivo de cabezales",
+    "mes_offset": 0,
+    "dia_mes": 16,
+    "nota": "16"
+  },
+  {
+    "id": "70000000-0000-4000-8000-000000000006",
+    "persona_id": "30000000-0000-4000-8000-000000000003",
+    "actividad": "Diagnóstico eléctrico Nivel 1",
+    "mes_offset": 0,
+    "dia_mes": 4,
+    "nota": "17"
+  },
+  {
+    "id": "70000000-0000-4000-8000-000000000007",
+    "persona_id": "30000000-0000-4000-8000-000000000004",
+    "actividad": "Mantenimiento preventivo de cabezales",
+    "mes_offset": 0,
+    "dia_mes": 16,
+    "nota": "14"
+  },
+  {
+    "id": "70000000-0000-4000-8000-000000000008",
+    "persona_id": "30000000-0000-4000-8000-000000000001",
+    "actividad": "Mantenimiento preventivo de cabezales",
+    "mes_offset": -1,
+    "dia_mes": 15,
+    "nota": "17"
+  },
+  {
+    "id": "70000000-0000-4000-8000-000000000009",
+    "persona_id": "30000000-0000-4000-8000-000000000003",
+    "actividad": "Calibración de color y perfiles ICC",
+    "mes_offset": -1,
+    "dia_mes": 18,
+    "nota": "16"
+  }
+]

@@ -1,0 +1,133 @@
+{
+  "actividades": [
+    {
+      "id": "50000000-0000-4000-8000-000000000001",
+      "titulo": "Completar maletín de herramientas 2",
+      "responsable_id": "30000000-0000-4000-8000-000000000001",
+      "estado": "pausada_por_servicio",
+      "siguiente_paso": "Al quedar disponible: reponer dos puntas hexagonales.",
+      "condicion_para_tomar": null,
+      "creada_por": "30000000-0000-4000-8000-000000000009",
+      "validada_por": null
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000000002",
+      "titulo": "Actualizar guía de instalación DTF",
+      "responsable_id": "30000000-0000-4000-8000-000000000002",
+      "estado": "en_curso",
+      "siguiente_paso": "Agregar diagrama de purga inicial.",
+      "condicion_para_tomar": null,
+      "creada_por": "30000000-0000-4000-8000-000000000009",
+      "validada_por": null
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000000003",
+      "titulo": "Reparar bomba de vacío de banco",
+      "responsable_id": "30000000-0000-4000-8000-000000000005",
+      "estado": "bloqueada",
+      "siguiente_paso": "Confirmar ingreso de válvula de retención en almacén.",
+      "condicion_para_tomar": null,
+      "creada_por": "30000000-0000-4000-8000-000000000009",
+      "validada_por": null
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000000004",
+      "titulo": "Clasificar lote de repuestos UV",
+      "responsable_id": "30000000-0000-4000-8000-000000000004",
+      "estado": "lista_para_revision",
+      "siguiente_paso": "Coordinación: validar conteo físico.",
+      "condicion_para_tomar": null,
+      "creada_por": "30000000-0000-4000-8000-000000000009",
+      "validada_por": null
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000000005",
+      "titulo": "Revisar stock de insumos del taller",
+      "responsable_id": null,
+      "estado": "asignada",
+      "siguiente_paso": "Verificar tintas de prueba y paños limpiadores.",
+      "condicion_para_tomar": "Técnico Nivel 1 con autorización de coordinación",
+      "creada_por": "30000000-0000-4000-8000-000000000009",
+      "validada_por": null
+    }
+  ],
+  "registros": [
+    {
+      "id": "51000000-0000-4000-8000-000000000001",
+      "actividad_id": "50000000-0000-4000-8000-000000000001",
+      "autor_id": "30000000-0000-4000-8000-000000000001",
+      "accion": "inicio",
+      "que_hizo": "Inició revisión e inventario completo del maletín 2.",
+      "pendiente": "Verificar estado de llaves y puntas.",
+      "motivo": null,
+      "siguiente_paso": "Completar conteo de puntas.",
+      "minutos_atras": 180
+    },
+    {
+      "id": "51000000-0000-4000-8000-000000000002",
+      "actividad_id": "50000000-0000-4000-8000-000000000001",
+      "autor_id": "30000000-0000-4000-8000-000000000001",
+      "accion": "pausa",
+      "que_hizo": "Terminó inventario físico; detectó dos puntas desgastadas.",
+      "pendiente": "Reponer dos puntas hexagonales.",
+      "motivo": "Salida a atención urgente OS-0201.",
+      "siguiente_paso": "Al quedar disponible: reponer dos puntas hexagonales.",
+      "minutos_atras": 110
+    },
+    {
+      "id": "51000000-0000-4000-8000-000000000003",
+      "actividad_id": "50000000-0000-4000-8000-000000000002",
+      "autor_id": "30000000-0000-4000-8000-000000000002",
+      "accion": "inicio",
+      "que_hizo": "Estructuró los pasos de conexión del sistema de tinta.",
+      "pendiente": "Diagrama de purga inicial.",
+      "motivo": null,
+      "siguiente_paso": "Agregar diagrama de purga inicial.",
+      "minutos_atras": 140
+    },
+    {
+      "id": "51000000-0000-4000-8000-000000000004",
+      "actividad_id": "50000000-0000-4000-8000-000000000003",
+      "autor_id": "30000000-0000-4000-8000-000000000005",
+      "accion": "inicio",
+      "que_hizo": "Desarmó bomba de vacío de prueba y limpió cámara interna.",
+      "pendiente": "Reemplazar válvula de retención.",
+      "motivo": null,
+      "siguiente_paso": "Solicitar válvula en almacén.",
+      "minutos_atras": 130
+    },
+    {
+      "id": "51000000-0000-4000-8000-000000000005",
+      "actividad_id": "50000000-0000-4000-8000-000000000003",
+      "autor_id": "30000000-0000-4000-8000-000000000005",
+      "accion": "bloqueo",
+      "que_hizo": "Verificó stock físico junto a almacén.",
+      "pendiente": "Montaje de válvula nueva y prueba de presión.",
+      "motivo": "Sin stock de válvula de retención de 6 mm.",
+      "siguiente_paso": "Confirmar ingreso de válvula de retención en almacén.",
+      "minutos_atras": 95
+    },
+    {
+      "id": "51000000-0000-4000-8000-000000000006",
+      "actividad_id": "50000000-0000-4000-8000-000000000004",
+      "autor_id": "30000000-0000-4000-8000-000000000004",
+      "accion": "inicio",
+      "que_hizo": "Separó filtros, dampers y mangueras UV por modelo.",
+      "pendiente": "Etiquetado de bandejas.",
+      "motivo": null,
+      "siguiente_paso": "Etiquetar bandejas y registrar cantidades.",
+      "minutos_atras": 160
+    },
+    {
+      "id": "51000000-0000-4000-8000-000000000007",
+      "actividad_id": "50000000-0000-4000-8000-000000000004",
+      "autor_id": "30000000-0000-4000-8000-000000000004",
+      "accion": "entrega",
+      "que_hizo": "Completó etiquetado y dejó planilla de conteo lista.",
+      "pendiente": "Revisión final de coordinación.",
+      "motivo": null,
+      "siguiente_paso": "Coordinación: validar conteo físico.",
+      "minutos_atras": 45
+    }
+  ]
+}

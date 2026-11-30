@@ -1,50 +1,31 @@
 # Modulos de dominio
 
-Cada entidad de negocio de SIMON se implementara aqui como un **modulo
-NestJS** independiente.
+Cada area funcional de SIMON se implementa aqui como un **modulo NestJS**
+independiente.
 
 ## Convencion
 
 ```
-src/modules/<entidad>/
-├── <entidad>.module.ts      Modulo NestJS
-├── <entidad>.controller.ts   Endpoints HTTP
-├── <entidad>.service.ts      Logica de negocio
-├── <entidad>.repository.ts   Acceso a Supabase
-└── <entidad>.dto.ts          Contratos de entrada/salida (class-validator)
+src/modules/<modulo>/
+├── <modulo>.module.ts        Modulo NestJS
+├── <modulo>.controller.ts    Endpoints HTTP y decoradores OpenAPI
+├── <modulo>.service.ts       Logica de negocio
+├── <modulo>.repository.ts    Acceso a datos a traves de DatabaseModule
+└── <modulo>.dto.ts           Contratos de entrada/salida (class-validator)
 ```
 
-## Entidades previstas
+## Modulos implementados (Parte 2)
 
-Las siguientes entidades forman parte del alcance del modulo SIMON. **Ninguna
-esta implementada todavia**: el modelo de datos se define en la etapa de
-modelo de datos.
-
-| Entidad              | Modulo                     | Estado      |
-| -------------------- | -------------------------- | ----------- |
-| Personas             | `personas`                 | Pendiente   |
-| Pantallas            | `pantallas`                | Pendiente   |
-| Pantallas vistas     | `pantallas-vistas`         | Pendiente   |
-| Pantallas estado     | `pantallas-estado`         | Pendiente   |
-| Dispositivos         | `dispositivos`             | Pendiente   |
-| Ordenes              | `ordenes`                  | Pendiente   |
-| Servicios (copia)    | `servicios-copia`          | Pendiente   |
-| Marcaciones (copia)  | `marcaciones-copia`        | Pendiente   |
-| Notas (copia)        | `notas-copia`              | Pendiente   |
-| Reglas de puntos     | `reglas-puntos`            | Pendiente   |
-| Puntos               | `puntos`                   | Pendiente   |
-| Metas                | `metas`                    | Pendiente   |
-| Anuncios             | `anuncios`                 | Pendiente   |
-| Marquesina           | `marquesina`               | Pendiente   |
-| Actividades           | `actividades`              | Pendiente   |
-| Actividad registros  | `actividad-registros`      | Pendiente   |
-| Sincronizaciones     | `sincronizaciones`         | Pendiente   |
-| Configuracion        | `configuracion`            | Pendiente   |
+| Modulo        | Tareas | Responsabilidad                                                                 |
+| ------------- | ------ | ------------------------------------------------------------------------------- |
+| `vistas`      | T05    | API calculada para las 6 vistas de la TV, sincronizacion y marquesina dinamica. |
+| `ordenes`     | T06    | Ordenes de pantalla (`anterior`, `siguiente`, `pausa`, `play`, `ir_a`) y pausa automatica configurable. |
+| `actividades` | T07    | Actividades internas, maquina de estados y bitacora obligatoria por cambio.     |
+| `puntos`      | T09    | Reglas configurables de puntos, calculo mensual y trazabilidad de origen.       |
 
 ## Reglas
 
-- El controlador no accede a Supabase: delega en el servicio.
+- El controlador no accede a Supabase ni al almacen directamente: delega en el servicio.
 - El repositorio es el unico que conoce las tablas y sus columnas.
 - Los DTO usan `class-validator` y se validan con el `ValidationPipe` global.
-- Cada entidad corresponde a una tabla con `id`, `empresa_id`, `creado_en` y
-  `actualizado_en`.
+- Ningun umbral de horario, tolerancia, pausa o puntaje se quema en el codigo: se consulta desde `configuracion` y `reglas_puntos`.

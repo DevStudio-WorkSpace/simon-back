@@ -1,0 +1,37 @@
+[
+  {
+    "id": "80000000-0000-4000-8000-000000000001",
+    "tipo": "urgente",
+    "texto": "OS-0201 · Textiles Andinos · Diagnóstico de cabezal detenido · Mateo Quispe atendiendo",
+    "origen": "automatico",
+    "activa": true
+  },
+  {
+    "id": "80000000-0000-4000-8000-000000000002",
+    "tipo": "alerta",
+    "texto": "OS-0208 · Publicidad Cumbre · 15:30 sin técnico asignado",
+    "origen": "automatico",
+    "activa": true
+  },
+  {
+    "id": "80000000-0000-4000-8000-000000000003",
+    "tipo": "anuncio",
+    "texto": "10:00 Evaluación práctica de calibración UV en sala principal",
+    "origen": "manual",
+    "activa": true
+  },
+  {
+    "id": "80000000-0000-4000-8000-000000000004",
+    "tipo": "por_mejorar",
+    "texto": "Recordar confirmar cierre de seguimiento posventa antes de las 17:00",
+    "origen": "manual",
+    "activa": true
+  },
+  {
+    "id": "80000000-0000-4000-8000-000000000005",
+    "tipo": "logro",
+    "texto": "Hito plata superado en la meta comercial del mes",
+    "origen": "manual",
+    "activa": true
+  }
+]

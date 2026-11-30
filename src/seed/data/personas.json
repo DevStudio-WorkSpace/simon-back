@@ -1,0 +1,92 @@
+[
+  {
+    "id": "30000000-0000-4000-8000-000000000001",
+    "nombre_mostrar": "Mateo Quispe",
+    "rol": "tecnico",
+    "activo": true,
+    "rptech_id": "RPT-101",
+    "sinot_id": "SIN-101",
+    "nombre_en_notas": "Mateo Quispe"
+  },
+  {
+    "id": "30000000-0000-4000-8000-000000000002",
+    "nombre_mostrar": "Valeria Rojas",
+    "rol": "tecnico",
+    "activo": true,
+    "rptech_id": "RPT-102",
+    "sinot_id": "SIN-102",
+    "nombre_en_notas": "Valeria Rojas"
+  },
+  {
+    "id": "30000000-0000-4000-8000-000000000003",
+    "nombre_mostrar": "Lucas Paredes",
+    "rol": "tecnico",
+    "activo": true,
+    "rptech_id": "RPT-103",
+    "sinot_id": "SIN-103",
+    "nombre_en_notas": "Lucas Paredes"
+  },
+  {
+    "id": "30000000-0000-4000-8000-000000000004",
+    "nombre_mostrar": "Camila Vargas",
+    "rol": "tecnico",
+    "activo": true,
+    "rptech_id": "RPT-104",
+    "sinot_id": "SIN-104",
+    "nombre_en_notas": "Camila Vargas"
+  },
+  {
+    "id": "30000000-0000-4000-8000-000000000005",
+    "nombre_mostrar": "Diego Salazar",
+    "rol": "tecnico",
+    "activo": true,
+    "rptech_id": "RPT-105",
+    "sinot_id": "SIN-105",
+    "nombre_en_notas": "Diego Salazar"
+  },
+  {
+    "id": "30000000-0000-4000-8000-000000000006",
+    "nombre_mostrar": "Sofía Mendoza",
+    "rol": "tecnico",
+    "activo": true,
+    "rptech_id": "RPT-106",
+    "sinot_id": "SIN-106",
+    "nombre_en_notas": "Sofía Mendoza"
+  },
+  {
+    "id": "30000000-0000-4000-8000-000000000007",
+    "nombre_mostrar": "Nicolás Castro",
+    "rol": "tecnico",
+    "activo": true,
+    "rptech_id": "RPT-107",
+    "sinot_id": "SIN-107",
+    "nombre_en_notas": "Nicolás Castro"
+  },
+  {
+    "id": "30000000-0000-4000-8000-000000000008",
+    "nombre_mostrar": "Lucía Herrera",
+    "rol": "tecnico",
+    "activo": true,
+    "rptech_id": "RPT-108",
+    "sinot_id": "SIN-108",
+    "nombre_en_notas": "Lucía Herrera"
+  },
+  {
+    "id": "30000000-0000-4000-8000-000000000009",
+    "nombre_mostrar": "Sebastián Flores",
+    "rol": "coordinacion",
+    "activo": true,
+    "rptech_id": "RPT-109",
+    "sinot_id": "SIN-109",
+    "nombre_en_notas": "Sebastián Flores"
+  },
+  {
+    "id": "30000000-0000-4000-8000-000000000010",
+    "nombre_mostrar": "Elena Medina",
+    "rol": "administrativo",
+    "activo": true,
+    "rptech_id": "RPT-110",
+    "sinot_id": "SIN-110",
+    "nombre_en_notas": "Elena Medina"
+  }
+]

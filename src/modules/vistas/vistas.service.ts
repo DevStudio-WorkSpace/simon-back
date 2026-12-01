@@ -205,7 +205,7 @@ export class VistasService {
         ? 'Sin técnico'
         : (personaMap.get(s.persona_id!) ?? 'Sin técnico');
 
-      const rawHora = s.hora ? s.hora.slice(0, 5) : '00:00';
+      const rawHora = s.hora ? s.hora.slice(0, 5) : '—';
 
       return {
         id: s.id,

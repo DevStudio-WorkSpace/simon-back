@@ -16,8 +16,11 @@ import type {
 } from '../../database/database.types';
 import { RpTechClient } from './rptech.client';
 import { mapearServicio } from './rptech.mapper';
+import type { CursorRpTech } from './rptech.types';
 
 const CLAVE_CURSOR = 'rptech.cursor';
+// Paginas por ciclo: si quedan mas, el ciclo siguiente continua desde el cursor.
+const MAX_PAGINAS_POR_CICLO = 20;
 
 /**
  * Sincronizacion periodica RP-TECH -> servicios_copia (docs/contratos/rp-tech.md).
@@ -25,6 +28,8 @@ const CLAVE_CURSOR = 'rptech.cursor';
  * - Pide solo lo que cambio desde la ultima copia exitosa (cursor en
  *   `configuracion`), para gastar poca transferencia aunque consulte cada
  *   pocos segundos. La primera vez hace la carga inicial.
+ * - Sigue las paginas de RP-TECH (hay_mas / siguiente). El cursor se guarda
+ *   despues de cada pagina guardada: si algo falla, se retoma desde ahi.
  * - Cada ciclo queda en `sincronizaciones` (en_proceso -> exitosa | fallida).
  * - Si RP-TECH falla, la copia y el cursor no se tocan.
  * - Una fila invalida se descarta con su motivo; las validas se guardan.
@@ -88,13 +93,25 @@ export class RpTechSyncService implements OnModuleInit, OnModuleDestroy {
       error: null,
     });
     try {
-      const cursor = await this.leerCursor(empresaId);
-      const respuesta = await this.cliente.servicios(cursor?.valor ?? null);
-      const { guardadas, errores } = await this.guardar(
-        empresaId,
-        respuesta.servicios,
-      );
-      await this.guardarCursor(empresaId, cursor, respuesta.generado_en);
+      let filaCursor = await this.leerCursor(empresaId);
+      let guardadas = 0;
+      const errores: string[] = [];
+      for (let pagina = 0; pagina < MAX_PAGINAS_POR_CICLO; pagina++) {
+        const respuesta = await this.cliente.servicios(
+          this.cursorDe(filaCursor),
+        );
+        const r = await this.guardar(empresaId, respuesta.servicios);
+        guardadas += r.guardadas;
+        errores.push(...r.errores);
+        filaCursor = await this.guardarCursor(
+          empresaId,
+          filaCursor,
+          respuesta.hay_mas && respuesta.siguiente
+            ? respuesta.siguiente
+            : { cambios_desde: this.conMargen(respuesta.generado_en) },
+        );
+        if (!respuesta.hay_mas) break;
+      }
       registro =
         (await this.store.updateById('sincronizaciones', registro.id, {
           fin: this.store.now().toISOString(),
@@ -199,21 +216,39 @@ export class RpTechSyncService implements OnModuleInit, OnModuleDestroy {
     return filas.find((f) => f.clave === CLAVE_CURSOR) ?? null;
   }
 
-  /** El cursor se atrasa unos segundos para cubrir la diferencia de relojes. */
+  /** Cursor guardado; acepta tambien el formato anterior (solo la fecha). */
+  private cursorDe(fila: ConfiguracionRow | null): CursorRpTech | null {
+    if (!fila?.valor) return null;
+    try {
+      const c = JSON.parse(fila.valor) as CursorRpTech;
+      if (typeof c?.cambios_desde === 'string') return c;
+    } catch {
+      /* formato anterior: solo la fecha */
+    }
+    return { cambios_desde: fila.valor };
+  }
+
+  /** Al terminar las paginas el cursor se atrasa unos segundos por la diferencia de relojes. */
+  private conMargen(generadoEn: string): string {
+    const margen =
+      (this.config.get<number>('rptech.margenSegundos') ?? 5) * 1000;
+    return new Date(Date.parse(generadoEn) - margen).toISOString();
+  }
+
   private async guardarCursor(
     empresaId: string,
     actual: ConfiguracionRow | null,
-    generadoEn: string,
-  ): Promise<void> {
-    const margen =
-      (this.config.get<number>('rptech.margenSegundos') ?? 5) * 1000;
-    const valor = new Date(Date.parse(generadoEn) - margen).toISOString();
+    cursor: CursorRpTech,
+  ): Promise<ConfiguracionRow> {
+    const valor = JSON.stringify(cursor);
     if (actual) {
-      await this.store.updateById('configuracion', actual.id, { valor });
-      return;
+      return (
+        (await this.store.updateById('configuracion', actual.id, { valor })) ??
+        actual
+      );
     }
     const ahora = this.store.now().toISOString();
-    await this.store.insert('configuracion', {
+    return this.store.insert('configuracion', {
       id: randomUUID(),
       empresa_id: empresaId,
       creado_en: ahora,

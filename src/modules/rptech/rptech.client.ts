@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import type { RespuestaRpTech } from './rptech.types';
+import type { CursorRpTech, RespuestaRpTech } from './rptech.types';
 
 /**
  * Cliente de solo lectura de la funcion "simon-servicios" de RP-TECH.
@@ -22,9 +22,14 @@ export class RpTechClient {
     return this.config.get<string>('rptech.clave') ?? '';
   }
 
-  async servicios(cambiosDesde: string | null): Promise<RespuestaRpTech> {
+  async servicios(cursor: CursorRpTech | null): Promise<RespuestaRpTech> {
     const destino = new URL(this.url());
-    if (cambiosDesde) destino.searchParams.set('cambios_desde', cambiosDesde);
+    // El cursor va tal cual (con microsegundos): convertirlo con Date los perderia.
+    if (cursor) {
+      destino.searchParams.set('cambios_desde', cursor.cambios_desde);
+      if (cursor.despues_de)
+        destino.searchParams.set('despues_de', cursor.despues_de);
+    }
     const segundos = this.config.get<number>('rptech.timeoutSegundos') ?? 15;
     const respuesta = await fetch(destino, {
       headers: { 'x-simon-clave': this.clave() },
@@ -40,6 +45,11 @@ export class RpTechClient {
     ) {
       throw new Error('RP-TECH devolvio una respuesta con formato inesperado');
     }
-    return { generado_en: cuerpo.generado_en, servicios: cuerpo.servicios };
+    return {
+      generado_en: cuerpo.generado_en,
+      servicios: cuerpo.servicios,
+      hay_mas: cuerpo.hay_mas === true,
+      siguiente: cuerpo.siguiente ?? null,
+    };
   }
 }

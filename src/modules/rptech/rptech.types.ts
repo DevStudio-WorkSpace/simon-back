@@ -19,7 +19,16 @@ export interface ServicioRpTech {
   actualizado_en: string;
 }
 
+/** Posicion desde la que se pide: instante y, al seguir una pagina, el ultimo numero entregado. */
+export interface CursorRpTech {
+  cambios_desde: string;
+  despues_de?: string | null;
+}
+
 export interface RespuestaRpTech {
   generado_en: string;
   servicios: ServicioRpTech[];
+  /** Quedan mas servicios: pedir de nuevo con `siguiente`. */
+  hay_mas: boolean;
+  siguiente: CursorRpTech | null;
 }

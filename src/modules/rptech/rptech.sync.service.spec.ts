@@ -5,7 +5,22 @@ import { DatabaseModule } from '../../database/database.module';
 import { SimonStoreService } from '../../database/simon-store.service';
 import { RpTechClient } from './rptech.client';
 import { RpTechSyncService } from './rptech.sync.service';
-import type { RespuestaRpTech, ServicioRpTech } from './rptech.types';
+import type {
+  CursorRpTech,
+  RespuestaRpTech,
+  ServicioRpTech,
+} from './rptech.types';
+
+const resp = (
+  generado_en: string,
+  servicios: ServicioRpTech[],
+  siguiente: CursorRpTech | null = null,
+): RespuestaRpTech => ({
+  generado_en,
+  servicios,
+  hay_mas: !!siguiente,
+  siguiente,
+});
 
 const servicio = (
   numero: string,
@@ -32,14 +47,14 @@ describe('RpTechSyncService (conector RP-TECH -> servicios_copia)', () => {
   let sync: RpTechSyncService;
   let store: SimonStoreService;
   let respuestas: Array<RespuestaRpTech | Error>;
-  let cursores: Array<string | null>;
+  let cursores: Array<CursorRpTech | null>;
 
   beforeEach(async () => {
     respuestas = [];
     cursores = [];
     const cliente = {
       configurado: () => false, // sin temporizador: los ciclos se llaman a mano
-      servicios: (cursor: string | null) => {
+      servicios: (cursor: CursorRpTech | null) => {
         cursores.push(cursor);
         const r = respuestas.shift();
         return r instanceof Error ? Promise.reject(r) : Promise.resolve(r!);
@@ -68,10 +83,7 @@ describe('RpTechSyncService (conector RP-TECH -> servicios_copia)', () => {
     );
 
   it('copia los servicios, registra la sincronizacion y crea la persona del tecnico', async () => {
-    respuestas.push({
-      generado_en: '2026-11-25T14:00:00Z',
-      servicios: [servicio('OS-1')],
-    });
+    respuestas.push(resp('2026-11-25T14:00:00Z', [servicio('OS-1')]));
     const registro = await sync.sincronizar();
     expect(registro?.resultado).toBe('exitosa');
     expect(registro?.filas).toBe(1);
@@ -85,19 +97,18 @@ describe('RpTechSyncService (conector RP-TECH -> servicios_copia)', () => {
   });
 
   it('usa el cursor con margen y actualiza por numero de orden sin duplicar', async () => {
-    respuestas.push({
-      generado_en: '2026-11-25T14:00:00Z',
-      servicios: [servicio('OS-1')],
-    });
-    respuestas.push({
-      generado_en: '2026-11-25T14:00:30Z',
-      servicios: [
+    respuestas.push(resp('2026-11-25T14:00:00Z', [servicio('OS-1')]));
+    respuestas.push(
+      resp('2026-11-25T14:00:30Z', [
         servicio('OS-1', { estado: 'atendido', posventa_pendiente: true }),
-      ],
-    });
+      ]),
+    );
     await sync.sincronizar();
     await sync.sincronizar();
-    expect(cursores).toEqual([null, '2026-11-25T13:59:55.000Z']);
+    expect(cursores).toEqual([
+      null,
+      { cambios_desde: '2026-11-25T13:59:55.000Z' },
+    ]);
     const filas = (
       await store.list('servicios_copia', store.getDefaultEmpresaId())
     ).filter((s) => s.numero_orden === 'OS-1');
@@ -107,29 +118,25 @@ describe('RpTechSyncService (conector RP-TECH -> servicios_copia)', () => {
   });
 
   it('si RP-TECH falla, conserva la copia y el cursor', async () => {
-    respuestas.push({
-      generado_en: '2026-11-25T14:00:00Z',
-      servicios: [servicio('OS-1')],
-    });
+    respuestas.push(resp('2026-11-25T14:00:00Z', [servicio('OS-1')]));
     respuestas.push(new Error('RP-TECH respondio 500'));
-    respuestas.push({ generado_en: '2026-11-25T14:01:00Z', servicios: [] });
+    respuestas.push(resp('2026-11-25T14:01:00Z', []));
     await sync.sincronizar();
     const fallida = await sync.sincronizar();
     expect(fallida?.resultado).toBe('fallida');
     expect(fallida?.error).toContain('500');
     expect(await copia('OS-1')).toBeDefined();
     await sync.sincronizar();
-    expect(cursores[2]).toBe('2026-11-25T13:59:55.000Z');
+    expect(cursores[2]).toEqual({ cambios_desde: '2026-11-25T13:59:55.000Z' });
   });
 
   it('descarta las filas invalidas y guarda las validas', async () => {
-    respuestas.push({
-      generado_en: '2026-11-25T14:00:00Z',
-      servicios: [
+    respuestas.push(
+      resp('2026-11-25T14:00:00Z', [
         servicio('OS-1'),
         servicio('OS-2', { estado: 'desconocido' }),
-      ],
-    });
+      ]),
+    );
     const registro = await sync.sincronizar();
     expect(registro?.resultado).toBe('exitosa');
     expect(registro?.filas).toBe(1);
@@ -138,19 +145,41 @@ describe('RpTechSyncService (conector RP-TECH -> servicios_copia)', () => {
   });
 
   it('un servicio sin tecnico queda sin persona', async () => {
-    respuestas.push({
-      generado_en: '2026-11-25T14:00:00Z',
-      servicios: [
+    respuestas.push(
+      resp('2026-11-25T14:00:00Z', [
         servicio('OS-3', {
           estado: 'por_programar',
           tecnico_id: null,
           tecnico: null,
         }),
-      ],
-    });
+      ]),
+    );
     await sync.sincronizar();
     const fila = await copia('OS-3');
     expect(fila?.estado).toBe('Sin técnico');
     expect(fila?.persona_id).toBeNull();
+  });
+
+  it('sigue las paginas de RP-TECH en el mismo ciclo y retoma desde la ultima', async () => {
+    const siguiente = {
+      cambios_desde: '2026-11-25T13:30:00.123456+00:00',
+      despues_de: 'OS-2',
+    };
+    respuestas.push(
+      resp(
+        '2026-11-25T14:00:00Z',
+        [servicio('OS-1'), servicio('OS-2')],
+        siguiente,
+      ),
+    );
+    respuestas.push(resp('2026-11-25T14:00:01Z', [servicio('OS-3')]));
+    const registro = await sync.sincronizar();
+    expect(registro?.filas).toBe(3);
+    // La segunda pagina se pide con el cursor tal cual (microsegundos incluidos).
+    expect(cursores).toEqual([null, siguiente]);
+    expect(await copia('OS-3')).toBeDefined();
+    respuestas.push(resp('2026-11-25T14:00:30Z', []));
+    await sync.sincronizar();
+    expect(cursores[2]).toEqual({ cambios_desde: '2026-11-25T13:59:56.000Z' });
   });
 });

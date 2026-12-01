@@ -83,6 +83,14 @@ function formatDateUtc(date: Date): string {
   return `${y}-${m}-${d}`;
 }
 
+// "Hoy" en Lima (UTC-5, sin horario de verano). Las fechas de los servicios
+// de RP-TECH son de Lima: con el dia UTC, desde las 19:00 la pantalla pasaba
+// al dia siguiente y dejaba de mostrar los servicios de hoy.
+const DESFASE_LIMA_MS = 5 * 60 * 60 * 1000;
+function hoyLima(ahora: Date): string {
+  return formatDateUtc(new Date(ahora.getTime() - DESFASE_LIMA_MS));
+}
+
 function addDaysUtc(base: Date, days: number): Date {
   const copy = new Date(
     Date.UTC(base.getUTCFullYear(), base.getUTCMonth(), base.getUTCDate()),
@@ -168,7 +176,7 @@ export class VistasService {
    */
   async obtenerServicios(codigo: string): Promise<ServicesViewData> {
     const pantalla = await this.obtenerPantallaActiva(codigo);
-    const todayStr = formatDateUtc(this.repository.now());
+    const todayStr = hoyLima(this.repository.now());
 
     const [serviciosRaw, personas] = await Promise.all([
       this.repository.listarServicios(pantalla.empresa_id),
@@ -644,7 +652,7 @@ export class VistasService {
   async obtenerMarquesina(codigo: string): Promise<ScreenTickerItemView[]> {
     const pantalla = await this.obtenerPantallaActiva(codigo);
     const now = this.repository.now();
-    const todayStr = formatDateUtc(now);
+    const todayStr = hoyLima(now);
     const nowIso = now.toISOString();
 
     const [marquesinaRows, serviciosRaw, personas] = await Promise.all([

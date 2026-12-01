@@ -10,6 +10,7 @@ import { PuntosModule } from './modules/puntos/puntos.module';
 import { ActividadesModule } from './modules/actividades/actividades.module';
 import { OrdenesModule } from './modules/ordenes/ordenes.module';
 import { VistasModule } from './modules/vistas/vistas.module';
+import { RpTechModule } from './modules/rptech/rptech.module';
 
 @Module({
   imports: [
@@ -26,6 +27,7 @@ import { VistasModule } from './modules/vistas/vistas.module';
     ActividadesModule,
     OrdenesModule,
     VistasModule,
+    RpTechModule,
   ],
   controllers: [AppController],
   providers: [AppService],

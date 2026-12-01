@@ -1,0 +1,45 @@
+import { Injectable } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import type { RespuestaRpTech } from './rptech.types';
+
+/**
+ * Cliente de solo lectura de la funcion "simon-servicios" de RP-TECH.
+ * La URL y la clave vienen de variables de entorno y nunca se versionan.
+ */
+@Injectable()
+export class RpTechClient {
+  constructor(private readonly config: ConfigService) {}
+
+  configurado(): boolean {
+    return !!this.url() && !!this.clave();
+  }
+
+  private url(): string {
+    return this.config.get<string>('rptech.url') ?? '';
+  }
+
+  private clave(): string {
+    return this.config.get<string>('rptech.clave') ?? '';
+  }
+
+  async servicios(cambiosDesde: string | null): Promise<RespuestaRpTech> {
+    const destino = new URL(this.url());
+    if (cambiosDesde) destino.searchParams.set('cambios_desde', cambiosDesde);
+    const segundos = this.config.get<number>('rptech.timeoutSegundos') ?? 15;
+    const respuesta = await fetch(destino, {
+      headers: { 'x-simon-clave': this.clave() },
+      signal: AbortSignal.timeout(segundos * 1000),
+    });
+    if (!respuesta.ok) {
+      throw new Error(`RP-TECH respondio ${respuesta.status}`);
+    }
+    const cuerpo = (await respuesta.json()) as Partial<RespuestaRpTech>;
+    if (
+      typeof cuerpo.generado_en !== 'string' ||
+      !Array.isArray(cuerpo.servicios)
+    ) {
+      throw new Error('RP-TECH devolvio una respuesta con formato inesperado');
+    }
+    return { generado_en: cuerpo.generado_en, servicios: cuerpo.servicios };
+  }
+}
